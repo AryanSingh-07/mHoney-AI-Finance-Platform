@@ -1,15 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 const HeroSection = () => {
-  const imageRef = useRef(null);
+  const mediaRef = useRef(null);
 
   useEffect(() => {
-    const imageElement = imageRef.current;
+    const imageElement = mediaRef.current;
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
@@ -42,21 +41,24 @@ const HeroSection = () => {
               Get Started
             </Button>
           </Link>
-          <Link href="https://www.youtube.com/roadsidecoder">
+          {/* <Link href="https://www.youtube.com/roadsidecoder">
             <Button size="lg" variant="outline" className="px-8">
               Watch Demo
             </Button>
-          </Link>
+          </Link> */}
         </div>
         <div className="hero-image-wrapper mt-5 md:mt-0">
-          <div ref={imageRef} className="hero-image">
-            <Image
-              src="/banner.jpeg"
+          <div ref={mediaRef} className="hero-image">
+            <video
+              src="/vid.mp4"
+              poster="/banner.jpeg"
               width={1280}
               height={720}
-              alt="Dashboard Preview"
-              className="rounded-lg shadow-2xl border mx-auto"
-              priority
+              className="rounded-lg shadow-2xl border mx-auto max-w-full"
+              muted
+              autoPlay
+              loop
+              playsInline
             />
           </div>
         </div>

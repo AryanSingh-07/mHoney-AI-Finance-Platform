@@ -8,6 +8,10 @@ import { BudgetProgress } from "./_components/budget-progress";
 import { Card, CardContent } from "@/components/ui/card";
 import { Plus } from "lucide-react";
 import { DashboardOverview } from "./_components/transaction-overview";
+import QuickReportButton from "./_components/quick-report-button";
+import { Button } from "@/components/ui/button";
+import useFetch from "@/hooks/use-fetch";
+import { generateQuickReport } from "@/actions/quickReport";
 
 export default async function DashboardPage() {
   const [accounts, transactions] = await Promise.all([
@@ -25,6 +29,10 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-8">
+      {/* Quick Report */}
+      <div className="flex justify-end">
+        <QuickReportButton />
+      </div>
       {/* Budget Progress */}
       <BudgetProgress
         initialBudget={budgetData?.budget}
@@ -55,3 +63,5 @@ export default async function DashboardPage() {
     </div>
   );
 }
+
+
